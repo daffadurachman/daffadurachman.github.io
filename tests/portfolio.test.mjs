@@ -66,7 +66,7 @@ test('CV facts across profile, experiences, skills, and projects remain accurate
     'Open to work - siap on site maupun remote',
     'CCNAv7: Introduction to Networks',
     '2b8abaae-2b3d-47d2-a2f1-c30893c7b04f',
-    'https://www.linkedin.com/in/daffa-hanif-03b8a21ba/',
+    'https://www.linkedin.com/in/daffa-hanif-durachman-03b8a21ba/',
     'https://id.jobstreet.com/profiles/daffa-hanif-xfg2bkl523',
   ]) {
     assert.ok(profileTs.includes(fact), `profile.ts missing CV fact: ${fact}`);

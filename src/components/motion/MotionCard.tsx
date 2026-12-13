@@ -30,9 +30,11 @@ export function MotionCard({
   delayOffset = 0,
 }: MotionCardProps) {
   const prefersReduced = useReducedMotion();
+  const [mounted, setMounted] = useState(false);
   const [supportsFineHover, setSupportsFineHover] = useState(false);
 
   useEffect(() => {
+    setMounted(true);
     if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
     const mq = window.matchMedia('(hover: hover) and (pointer: fine)');
     const sync = () => setSupportsFineHover(mq.matches);
@@ -41,34 +43,29 @@ export function MotionCard({
     return () => mq.removeEventListener?.('change', sync);
   }, []);
 
+  const reduceMotion = mounted && Boolean(prefersReduced);
   const enterDelay = delayOffset + Math.min(index * 0.1, 0.36);
 
   const motionProps: HTMLMotionProps<'div'> = {
     className,
     layout,
-    initial: prefersReduced
-      ? { opacity: 0.01 }
-      : { opacity: 0, y: 24, scale: 0.988 },
+    initial: { opacity: 0, y: 24, scale: 0.988 },
     transition: {
-      duration: prefersReduced ? 0.18 : MOTION_TIMING.cardEnterDuration,
-      delay: prefersReduced ? 0 : enterDelay,
+      duration: reduceMotion ? 0.18 : MOTION_TIMING.cardEnterDuration,
+      delay: reduceMotion ? 0 : enterDelay,
       ease: MOTION_TIMING.cardEnterEase,
       layout: MOTION_TIMING.layoutSpring,
     },
   };
 
   if (revealMode === 'mount') {
-    motionProps.animate = prefersReduced
-      ? { opacity: 1 }
-      : { opacity: 1, y: 0, scale: 1 };
+    motionProps.animate = { opacity: 1, y: 0, scale: 1 };
   } else {
-    motionProps.whileInView = prefersReduced
-      ? { opacity: 1 }
-      : { opacity: 1, y: 0, scale: 1 };
+    motionProps.whileInView = { opacity: 1, y: 0, scale: 1 };
     motionProps.viewport = { once: true, amount: 0.06 };
   }
 
-  if (interactive && supportsFineHover && !prefersReduced) {
+  if (interactive && supportsFineHover && !reduceMotion) {
     motionProps.whileHover = {
       y: hoverY,
       scale: hoverScale,

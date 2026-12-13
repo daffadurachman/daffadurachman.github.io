@@ -23,7 +23,7 @@ export const PROFILE_DATA: ProfileData = {
   socials: [
     {
       label: 'LinkedIn',
-      url: 'https://www.linkedin.com/in/daffa-hanif-03b8a21ba/',
+      url: 'https://www.linkedin.com/in/daffa-hanif-durachman-03b8a21ba/',
     },
     {
       label: 'JobStreet',
