@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="176" viewBox="0 0 760 176" fill="none" role="img" aria-labelledby="title">
+  <title id="title">Daffa Hanif Durachman</title>
+  <g transform="translate(33, 0)">
+    <rect x="88" y="34" width="108" height="108" rx="26" fill="#6E2F36" />
+    <rect x="89" y="35" width="106" height="106" rx="25" fill="none" stroke="#D4848D" stroke-opacity="0.48" stroke-width="2" />
+    <g transform="translate(88, 34) scale(1.6875)">
+      <path d="M20 16h12.5C41.6 16 47 21.4 47 32s-5.4 16-14.5 16H20V16zm7.5 6.5v19h4.6c5.3 0 8.2-3.2 8.2-9.5s-2.9-9.5-8.2-9.5h-4.6z" fill="#FAF9F6" />
+    </g>
+    <text x="228" y="88" fill="#E6EDF3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="60" font-weight="800" letter-spacing="-1.6">DAFFA HANIF</text>
+    <text x="230" y="121" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="500" letter-spacing="0.2">Software &#183; Web &#183; Data &#183; IT Support</text>
+    <rect x="230" y="135" width="96" height="4" rx="2" fill="#D4848D" />
+  </g>
+</svg>
